@@ -1,40 +1,63 @@
-# Diwali Sales Data Analytics (Python)
+# Diwali Sales Exploratory Data Analysis
 
-Exploratory data analysis of Diwali sales data to identify which customer segments drive purchases, aimed at improving inventory planning and targeted marketing.
+**Who buys during Diwali, and what do they buy?**
 
-## Objective
-Retailers plan inventory and campaigns around festival sales but often don't have a clear read on *who* is actually buying. This project profiles the customer base by demographics, location, and occupation to answer that.
+An exploratory analysis in Python of festival-season sales, to help a retailer target customers and plan inventory.
 
-## Dataset & Tools
-- **Dataset:** `Diwali Sales Data.csv`
-- **Libraries:** NumPy, Pandas, Matplotlib, Seaborn
+## Business question
 
-## Process
-**1. Data cleaning**
-- Dropped irrelevant/blank columns (`Status`, `unnamed1`)
-- Removed null rows
-- Cast `Amount` to integer type for correct aggregation
-- Used `.describe()` on Age, Orders, and Amount to sanity-check the cleaned data before analysis
+Which customer groups, states, occupations and product categories drive Diwali sales?
 
-**2. Exploratory Data Analysis**
-Analyzed purchase behavior across six dimensions, using grouped bar charts (count and total `Amount`) for each:
-- **Gender** — count and spending by gender
-- **Age Group** — count and spending by age group, split by gender
-- **State** — top 10 states by order volume and by total sales
-- **Marital Status** — spending by marital status, split by gender
-- **Occupation** — count and spending by occupation
-- **Product Category** — most-ordered and highest-revenue categories, plus top 10 individual products by order volume
+## Dataset
+
+- **Source:** Diwali sales dataset (`Resources/Diwali Sales Data.csv`)
+- **Size:** 11,239 customer records after cleaning
+
+## Approach
+
+1. **Cleaning:** removed empty columns and null values, converted `Amount` to integer.
+2. **Exploration:** count plots and bar charts by gender, age group, state, marital status, occupation and product category.
+3. **Conclusions:** combined the strongest segments into a customer profile.
 
 ## Key findings
-- Female buyers outnumber male buyers and also have higher total purchasing power
-- The 26–35 age group is the single largest segment, and skews female
-- Uttar Pradesh, Maharashtra, and Karnataka lead both in order count and total sales
-- Married women have the highest purchasing power of any marital-status/gender combination
-- Buyers are concentrated in IT, Healthcare, and Aviation occupations
-- Food, Clothing, and Electronics are the top-selling product categories
 
-**Conclusion:** the core customer profile is a married woman, aged 26–35, based in UP/Maharashtra/Karnataka, working in IT/Healthcare/Aviation, most likely to buy Food, Clothing, or Electronics — a profile that can directly inform which regions and categories to stock up on ahead of the next Diwali season.
+| Question | Finding |
+|---|---|
+| Gender | Women are about 70% of customers and spend more than twice as much as men (74.3M vs 31.9M). |
+| Age | The 26–35 group spends the most (42.6M, about 40% of the total). |
+| State | Uttar Pradesh (19.4M), Maharashtra (14.4M) and Karnataka (13.5M) lead. |
+| Occupation | IT (14.8M), Healthcare (13.0M) and Aviation (12.6M). |
+| Category | Food (33.9M), Clothing and Apparel (16.5M) and Electronics (15.6M). |
 
-## Files
-- `Diwali_Sales_Analytics.ipynb`
-- `Diwali Sales Data.csv`
+**Customer profile:** women aged 26–35 from UP, Maharashtra and Karnataka, working in IT, healthcare or aviation, buying mostly food, clothing and electronics.
+
+**Recommendation:** focus targeting and inventory on food, clothing and electronics for this group in these three states.
+
+## Tools
+
+Python, Pandas, Matplotlib, Seaborn, Jupyter Notebook.
+
+## Repository structure
+
+```
+Analytics/Diwali-Sales-Analytics.ipynb
+Resources/Diwali Sales Data.csv
+```
+
+## How to run
+
+```bash
+pip install pandas numpy matplotlib seaborn jupyter
+jupyter notebook Analytics/Diwali-Sales-Analytics.ipynb
+```
+
+## Author
+
+Gyan Prakash Patra · [LinkedIn](https://www.linkedin.com/in/gyan-prakash-patra-037671141/) · patra.gyanprakash@gmail.com
+
+<!--
+BEFORE PUBLISHING, resolve this: the Marital_Status column is stored as 0 and 1 with no data dictionary. The highest-spending group is code 0.
+Your notebook calls this "married", but the usual convention is 1 = married, 0 = single. Check the source dataset page.
+If 0 = single, the correct finding is "unmarried women", and your notebook text and CV need the same change.
+Until you confirm, the table above deliberately says "women aged 26-35" without a marital status.
+-->
